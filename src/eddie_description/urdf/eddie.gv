@@ -1,0 +1,23 @@
+digraph G {
+node [shape=box];
+"base_link" [label="base_link"];
+"camera_link" [label="camera_link"];
+"ir_ranger1_link" [label="ir_ranger1_link"];
+"ir_ranger2_link" [label="ir_ranger2_link"];
+"ir_ranger3_link" [label="ir_ranger3_link"];
+"ping_ranger1_link" [label="ping_ranger1_link"];
+"ping_ranger2_link" [label="ping_ranger2_link"];
+node [shape=ellipse, color=blue, fontcolor=blue];
+"base_link" -> "base_to_camera_joint" [label="xyz: 0 0 0.8 \nrpy: 0 -0 0"]
+"base_to_camera_joint" -> "camera_link"
+"base_link" -> "base_to_ir_ranger1_joint" [label="xyz: 0.162 -0.252 0.08 \nrpy: 0 0 -1"]
+"base_to_ir_ranger1_joint" -> "ir_ranger1_link"
+"base_link" -> "base_to_ir_ranger2_joint" [label="xyz: 0.3 0 0.08 \nrpy: 0 -0 0"]
+"base_to_ir_ranger2_joint" -> "ir_ranger2_link"
+"base_link" -> "base_to_ir_ranger3_joint" [label="xyz: 0.162 0.252 0.08 \nrpy: 0 -0 1"]
+"base_to_ir_ranger3_joint" -> "ir_ranger3_link"
+"base_link" -> "base_to_ping_ranger1_joint" [label="xyz: 0.263 -0.144 0.08 \nrpy: 0 0 -0.5"]
+"base_to_ping_ranger1_joint" -> "ping_ranger1_link"
+"base_link" -> "base_to_ping_ranger2_joint" [label="xyz: 0.263 0.144 0.08 \nrpy: 0 -0 0.5"]
+"base_to_ping_ranger2_joint" -> "ping_ranger2_link"
+}

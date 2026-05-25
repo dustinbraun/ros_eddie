@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+
+<robot name="eddie">
+
+	<link name="base_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<cylinder length="0.0095" radius="0.225"/>
+			</geometry>
+			<material name="base_material">
+				<color rgba="0.15 0.15 0.15 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<link name="ir_ranger1_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<box size="0.015 0.06 0.04"/>
+			</geometry>
+			<material name="ir_ranger1_material">
+				<color rgba="1.0 0.0 0.0 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<link name="ir_ranger2_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<box size="0.015 0.06 0.04"/>
+			</geometry>
+			<material name="ir_ranger2_material">
+				<color rgba="1.0 0.0 0.0 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<link name="ir_ranger3_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<box size="0.015 0.06 0.04"/>
+			</geometry>
+			<material name="ir_ranger3_material">
+				<color rgba="1.0 0.0 0.0 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<link name="ping_ranger1_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<box size="0.015 0.06 0.04"/>
+			</geometry>
+			<material name="ping_ranger1_material">
+				<color rgba="0.0 1.0 0.0 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<link name="ping_ranger2_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<box size="0.015 0.06 0.04"/>
+			</geometry>
+			<material name="ping_ranger2_material">
+				<color rgba="0.0 1.0 0.0 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<link name="camera_link">
+		<visual>
+			<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+			<geometry>
+				<box size="0.05 0.14 0.04"/>
+			</geometry>
+			<material name="camera_material">
+				<color rgba="0.0 0.0 1.0 1.0"/>
+			</material>
+		</visual>
+	</link>
+
+	<joint name="base_to_ir_ranger1_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="ir_ranger1_link"/>
+		<origin xyz="0.1 -0.1732 0.08" rpy="0.0 0.0 -1.0"/>
+	</joint>
+
+	<joint name="base_to_ir_ranger2_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="ir_ranger2_link"/>
+		<origin xyz="0.2 0.0 0.08" rpy="0.0 0.0 0.0"/>
+	</joint>
+
+	<joint name="base_to_ir_ranger3_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="ir_ranger3_link"/>
+		<origin xyz="0.1 0.1732 0.08" rpy="0.0 0.0 1.0"/>
+	</joint>
+
+	<joint name="base_to_ping_ranger1_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="ping_ranger1_link"/>
+		<origin xyz="0.1732 -0.1 0.08" rpy="0.0 0.0 -0.5"/>
+	</joint>
+
+	<joint name="base_to_ping_ranger2_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="ping_ranger2_link"/>
+		<origin xyz="0.1732 0.1 0.08" rpy="0.0 0.0 0.5"/>
+	</joint>
+
+	<joint name="base_to_camera_joint" type="fixed">
+		<parent link="base_link"/>
+		<child link="camera_link"/>
+		<origin xyz="0.0 0.0 0.8" rpy="0.0 0.0 0.0"/>
+	</joint>
+
+</robot>

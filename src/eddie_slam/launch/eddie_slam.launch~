@@ -1,0 +1,16 @@
+<launch>
+
+	<include file="$(find eddie_controller)/launch/eddie_controller_node.launch"/>
+
+	<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+	<include file="$(find freenect_launch)/launch/freenect.launch"/>
+
+	<node name="depthimage_to_laserscan" pkg="depthimage_to_laserscan" type="depthimage_to_laserscan" output="screen">
+		<remap from="image" to="camera/depth/image_raw"/>
+		<remap from="camera_info" to="camera/depth/camera_info"/>
+	</node>
+
+	<node name="slam_gmapping" pkg="gmapping" type="slam_gmapping" output="screen"/>
+
+</launch>

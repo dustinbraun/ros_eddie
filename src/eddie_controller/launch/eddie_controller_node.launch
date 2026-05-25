@@ -1,0 +1,6 @@
+<launch>
+	<node name="eddie_controller_node" pkg="eddie_controller" type="eddie_controller_node" output="screen">
+		<param name="odometry_update_interval" type="double" value="0.05"/>
+		<param name="ranger_update_interval" type="double" value="0.2"/>
+	</node>
+</launch>

@@ -1,0 +1,5 @@
+<launch>
+	<!-- <param name="robot_description" textfile="$(find eddie_description)/urdf/eddie.urdf" />
+-->
+	<node name="rviz" pkg="rviz" type="rviz" args="-d $(find eddie_slam)/rviz/rviz.rviz" />
+</launch>
